@@ -4,23 +4,23 @@
   const STORAGE_KEY = "stp_state_v1";
 
   const SAUCE_LEVELS = [
-    { name: "Polite Drizzle", mult: 0.75 },
-    { name: "Sharrow Bay Standard", mult: 1.0 },
+    { name: "Polite", mult: 0.75 },
+    { name: "Proper", mult: 1.0 },
     { name: "Pub Generous", mult: 1.35 },
     { name: "Structural Hazard", mult: 1.75 },
   ];
 
   const STYLE_META = {
     sharrow: {
-      note: "<strong>Sharrow Bay Classic:</strong> Coulson’s iconic blueprint—bright caster sugar in the sponge, deep dark toffee sauce, and zero fuss.",
+      note: "<strong>Sharrow Bay:</strong> Francis Coulson’s classic. Caster sugar in the sponge, dark toffee on top, zero messing about.",
       sauceHeading: "For the Toffee Sauce",
     },
     treacle: {
-      note: "<strong>Dark &amp; Treacly:</strong> Dates steeped in hot strong black tea, dark muscovado sugar, and a spoonful of black treacle for maximum smoky depth.",
+      note: "<strong>Dark &amp; Treacly:</strong> Steep the dates in strong tea, switch to dark muscovado, and add black treacle until it looks slightly ominous.",
       sauceHeading: "For the Dark Treacle Toffee Sauce",
     },
     hopkinson: {
-      note: "<strong>Hopkinson Grill Trick:</strong> Two sauces—one thick topping flashed under a hot grill until bubbling and caramelised, plus an extra warm pouring sauce.",
+      note: "<strong>Hopkinson Grill:</strong> Two sauces. One gets blistered under the grill; the other goes in the jug. Utterly unnecessary and completely worth it.",
       sauceHeading: "For the Two Sauces (Grill Topping + Pouring)",
     },
   };
@@ -76,7 +76,7 @@
         },
         {
           id: "step_7",
-          text: "Poke a few skewer holes across the warm sponge and ladle half the hot toffee sauce over so it soaks in. Serve warm with the remaining sauce and a generous spoonful of cold clotted cream.",
+          text: "Poke a few skewer holes across the warm sponge and ladle half the hot toffee sauce over so it sinks in. Serve with the rest of the sauce and cold clotted cream—anything else is an affront to most deities.",
         },
       ],
     },
@@ -129,7 +129,7 @@
         },
         {
           id: "step_7",
-          text: "Prick the hot sponge all over, drench with half the treacle toffee sauce, and serve immediately with extra sauce and fridge-cold clotted cream.",
+          text: "Prick the hot sponge all over, drown it in half the treacle toffee sauce, and serve straight away with the jug and cold clotted cream (do not test the gods with custard).",
         },
       ],
     },
@@ -184,7 +184,7 @@
         },
         {
           id: "step_7",
-          text: "Spoon into warm bowls, pour the extra toffee sauce around the edges, and crown with cold clotted cream (Simon Hopkinson allows cold double cream, but we stand firm).",
+          text: "Spoon into warm bowls, pour the extra sauce around the edges, and add cold clotted cream. Simon Hopkinson suggests cold double cream; he is a great man, and he is wrong.",
         },
       ],
     },
@@ -200,19 +200,19 @@
   const POLL_VERDICTS = {
     clotted: {
       approved: true,
-      html: "<strong>Correct.</strong> Cold, unsweetened clotted cream melts into thick velvety ribbons against the hot toffee instead of turning into watery soup. You have passed the tribunal.",
+      html: "<strong>Correct.</strong> Cold, unsweetened, melts into thick ribbons instead of watery regret. The gods are pleased.",
     },
     double: {
       approved: false,
-      html: "<strong>Honourable mention.</strong> Cold unwhipped double cream is Simon Hopkinson’s own purist pick—rich, unsweetened, and genuinely lovely. Just one notch shy of clotted cream.",
+      html: "<strong>Acceptable, on thin ice.</strong> Simon Hopkinson backed cold pouring cream, so we won’t banish you. Still clearly a budget clotted cream.",
     },
     icecream: {
       approved: false,
-      html: "<strong>Under protest.</strong> We respect the hot-and-cold instinct, but vanilla ice cream adds extra sugar and dissolves into tepid beige milk in roughly 87 seconds.",
+      html: "<strong>An affront to most deities.</strong> Congratulations, you’ve turned hot toffee sauce into lukewarm beige milk in under a minute.",
     },
     custard: {
       approved: false,
-      html: "<strong>Chaotic neutral.</strong> Hot sweet sauce poured over hot sweet sauce is bold maximalism. Delicious on a freezing January Tuesday, legally questionable in polite society.",
+      html: "<strong>Seek help.</strong> Hot sweet sauce drowned in more hot sweet sauce. We respect the sheer lack of fear, nothing else.",
     },
   };
 
@@ -314,10 +314,10 @@
     let heroCream = 1;
 
     const HERO_CAPTIONS = {
-      1: "Status: Respectably sauced & topped with cold Cornish clotted cream.",
-      2: "Status: Generous pub pour. Toffee is now cascading down the flanks.",
-      3: "Status: Sharrow Bay maximalism. The plate rim is under serious pressure.",
-      4: "Status: Structural hazard achieved. Clotted cream holding the perimeter.",
+      1: "Acceptable sauce levels. Clotted cream standing guard.",
+      2: "Now we’re talking. Getting properly messy.",
+      3: "The plate is losing the battle. Good.",
+      4: "Legally a soup now. Still needs clotted cream.",
     };
 
     function updateHeroPudding() {
@@ -328,8 +328,8 @@
         heroCream === 1
           ? ""
           : heroCream === 2
-            ? " (+ Double clotted cream)"
-            : " (+ Heroic clotted cream mountain)";
+            ? " (+ Sensible second dollop)"
+            : " (+ Enough clotted cream to make a cardiologist sigh)";
       puddingCaption.textContent = HERO_CAPTIONS[heroSauce] + creamNote;
     }
 
