@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Definitive Recipe — stickytoffeepudd.ing</title>
+  <meta name="description" content="No life story before the ingredients. Scaleable sticky toffee pudding recipe based on Sharrow Bay, with sauce generosity slider and built-in bake timers.">
+  <meta name="theme-color" content="#23160E">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,500&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#recipe-app">Skip to ingredients</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="stickytoffeepudd.ing home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>stickytoffeepudd<span class="brand-tld">.ing</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="recipe.html" aria-current="page">Recipe</a>
+        <a href="history.html">History</a>
+        <a href="conspiracies.html">Conspiracies</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="recipe-app">
+    <section class="page-banner">
+      <div class="container">
+        <p class="section-kicker">01 / The Blueprint</p>
+        <h1>The Definitive Recipe</h1>
+        <p class="page-lead">
+          Zero life story before the ingredients. Built on Francis Coulson’s Sharrow Bay blueprint—scale servings,
+          dial up the toffee sauce, switch styles, and run the timers right in your browser.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section-tight">
+      <div class="container">
+        <!-- Recipe Control Bar -->
+        <div class="recipe-controls" role="region" aria-label="Recipe customisation controls">
+          <div class="control-group">
+            <span class="control-label">Servings</span>
+            <div class="stepper">
+              <button type="button" id="servings-dec" aria-label="Decrease servings">−</button>
+              <output id="servings-val" for="servings-dec servings-inc">6</output>
+              <button type="button" id="servings-inc" aria-label="Increase servings">+</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">Units</span>
+            <div class="segmented" role="group" aria-label="Measurement units">
+              <button type="button" class="seg-btn is-active" data-unit="metric" aria-pressed="true">Metric (g/ml)</button>
+              <button type="button" class="seg-btn" data-unit="imperial" aria-pressed="false">US / Imperial</button>
+            </div>
+          </div>
+
+          <div class="control-group control-group-wide">
+            <div class="control-label-row">
+              <label class="control-label" for="sauce-slider">Sauce Generosity</label>
+              <span class="sauce-badge" id="sauce-level-name">Sharrow Bay Standard</span>
+            </div>
+            <input type="range" id="sauce-slider" min="0" max="3" step="1" value="1" aria-valuetext="Sharrow Bay Standard">
+            <div class="slider-ticks" aria-hidden="true">
+              <span>Polite</span>
+              <span>Standard</span>
+              <span>Pub</span>
+              <span>Hazard</span>
+            </div>
+          </div>
+
+          <div class="control-group control-group-style">
+            <span class="control-label">House Style</span>
+            <div class="segmented segmented-3" role="group" aria-label="Recipe style">
+              <button type="button" class="seg-btn is-active" data-style="sharrow" aria-pressed="true">Sharrow Bay</button>
+              <button type="button" class="seg-btn" data-style="treacle" aria-pressed="false">Dark &amp; Treacly</button>
+              <button type="button" class="seg-btn" data-style="hopkinson" aria-pressed="false">Hopkinson Grill</button>
+            </div>
+          </div>
+        </div>
+
+        <p class="style-note" id="style-note">
+          <strong>Sharrow Bay Classic:</strong> Coulson’s iconic blueprint—bright caster sugar in the sponge, deep dark toffee sauce, and zero fuss.
+        </p>
+
+        <!-- Recipe Two-Column Card -->
+        <div class="recipe-card">
+          <div class="recipe-col recipe-ingredients">
+            <div class="col-header">
+              <h2>Ingredients</h2>
+              <div class="col-actions">
+                <button type="button" class="text-btn" id="copy-recipe-btn">Copy</button>
+                <button type="button" class="text-btn" id="print-recipe-btn">Print</button>
+                <button type="button" class="text-btn" id="reset-checks-btn">Reset</button>
+              </div>
+            </div>
+
+            <div class="ingredient-group">
+              <h3>For the Date Sponge</h3>
+              <ul class="check-list" id="sponge-ingredients"></ul>
+            </div>
+
+            <div class="ingredient-group">
+              <h3 id="sauce-heading">For the Toffee Sauce</h3>
+              <ul class="check-list" id="sauce-ingredients"></ul>
+            </div>
+
+            <div class="accompaniment-box">
+              <span class="accompaniment-tag">Mandatory Accompaniment</span>
+              <p>
+                <strong>Fridge-cold clotted cream</strong> — a generous spoonful per bowl.
+                Unsweetened, thick, and cold enough to melt into glossy ribbons against the hot toffee.
+              </p>
+            </div>
+          </div>
+
+          <div class="recipe-col recipe-method">
+            <div class="col-header">
+              <h2>Method</h2>
+              <span class="oven-pill" id="oven-temp">180°C / 170°C fan</span>
+            </div>
+
+            <ol class="method-list" id="method-steps"></ol>
+
+            <div class="timer-dock" id="timer-dock" hidden aria-live="polite">
+              <div class="timer-dock-info">
+                <span class="timer-dock-label" id="timer-label">Bake Timer</span>
+                <span class="timer-dock-time" id="timer-display">38:00</span>
+              </div>
+              <div class="timer-dock-actions">
+                <button type="button" class="mini-btn" id="timer-toggle-btn">Pause</button>
+                <button type="button" class="mini-btn" id="timer-reset-btn">Clear</button>
+              </div>
+            </div>
+
+            <div class="chem-callout">
+              <strong>Why bicarb?</strong> Stirring bicarbonate of soda into boiling water with chopped dates raises the pH,
+              dissolving tough date skins into a jammy purée and accelerating caramelisation in the oven. Never skip it.
+            </div>
+          </div>
+        </div>
+
+        <!-- Baking Notes -->
+        <div class="notes-grid">
+          <div class="note-card">
+            <h3>Yes, the batter looks too runny</h3>
+            <p>
+              Unlike a Victoria sponge, STP batter is thin and pourable. That liquid evaporates into steam in the oven,
+              creating an impossibly light, springy crumb that drinks up the toffee sauce.
+            </p>
+          </div>
+          <div class="note-card">
+            <h3>Chopped vs. puréed dates</h3>
+            <p>
+              Roughly chopped dates leave tiny chewy jam pockets throughout the cake. If you want a restaurant-smooth
+              sponge, give the steeped dates a quick blitz with a hand blender before folding them in.
+            </p>
+          </div>
+          <div class="note-card">
+            <h3>Make-ahead superpower</h3>
+            <p>
+              Sticky toffee pudding actually improves overnight. Bake the sponge a day ahead, warm squares gently with
+              extra sauce in the oven or microwave, and crown with cold clotted cream at the last second.
+            </p>
+          </div>
+        </div>
+
+        <nav class="page-pager" aria-label="Continue reading">
+          <a href="index.html" class="pager-link">← Back to Home</a>
+          <a href="history.html" class="pager-link pager-next">Next: The History →</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand">stickytoffeepudd<span>.ing</span></p>
+        <p class="footer-note">No custard lobbies were harmed in the making of this archive.</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="history.html">History</a>
+        <a href="conspiracies.html">Conspiracies</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script src="app.js" defer></script>
+</body>
+</html>

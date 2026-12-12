@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>stickytoffeepudd.ing — Recipe, History &amp; Conspiracies</title>
+  <meta name="description" content="The definitive field guide to sticky toffee pudding: an interactive no-nonsense recipe, its surprisingly modern history, and the culinary conspiracies surrounding it. Served with clotted cream, obviously.">
+  <meta name="theme-color" content="#23160E">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,500&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="stickytoffeepudd.ing home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>stickytoffeepudd<span class="brand-tld">.ing</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="recipe.html">Recipe</a>
+        <a href="history.html">History</a>
+        <a href="conspiracies.html">Conspiracies</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="eyebrow-pill">Official Accompaniment: Clotted Cream</span>
+          </p>
+          <h1>Sticky Toffee<br><em>Pudding.</em></h1>
+          <p class="hero-lead">
+            A deceptively modern British icon of bicarb-softened dates, dangerously dark toffee sauce,
+            wartime Canadian airmen, and Lake District turf wars.
+          </p>
+          <div class="hero-actions">
+            <a href="recipe.html" class="btn btn-primary">
+              <span>Make the Recipe</span>
+              <span class="btn-sub">zero life story</span>
+            </a>
+            <a href="conspiracies.html" class="btn btn-ghost">Open the Conspiracy Files</a>
+          </div>
+          <dl class="hero-stats" aria-label="Quick facts">
+            <div>
+              <dt>First famed</dt>
+              <dd>~1970, Ullswater</dd>
+            </div>
+            <div>
+              <dt>Prep + Bake</dt>
+              <dd>55 mins total</dd>
+            </div>
+            <div>
+              <dt>Mandatory topping</dt>
+              <dd>Cold clotted cream</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-visual">
+          <div class="pudding-stage" id="pudding-stage" data-sauce-level="1" data-cream="1">
+            <svg class="pudding-svg" viewBox="0 0 360 300" role="img" aria-label="An illustration of a warm sticky toffee pudding glistening with toffee sauce and topped with clotted cream">
+              <defs>
+                <radialGradient id="plateGrad" cx="50%" cy="40%" r="55%">
+                  <stop offset="0%" stop-color="#FFFDF8"/>
+                  <stop offset="75%" stop-color="#F1E5D1"/>
+                  <stop offset="100%" stop-color="#DFCBB0"/>
+                </radialGradient>
+                <linearGradient id="spongeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#5E331A"/>
+                  <stop offset="55%" stop-color="#44220F"/>
+                  <stop offset="100%" stop-color="#2D1508"/>
+                </linearGradient>
+                <linearGradient id="toffeeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#D97A26"/>
+                  <stop offset="50%" stop-color="#B85513"/>
+                  <stop offset="100%" stop-color="#7F3207"/>
+                </linearGradient>
+                <linearGradient id="creamGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FFFDF5"/>
+                  <stop offset="65%" stop-color="#FFF4D6"/>
+                  <stop offset="100%" stop-color="#EBD39A"/>
+                </linearGradient>
+                <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#23160E" flood-opacity="0.16"/>
+                </filter>
+              </defs>
+
+              <ellipse cx="180" cy="242" rx="145" ry="26" fill="#23160E" opacity="0.09"/>
+
+              <g class="steam-group" stroke="#C7A98B" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.65">
+                <path class="steam steam-1" d="M135 88 C126 70, 144 55, 134 36"/>
+                <path class="steam steam-2" d="M180 72 C170 52, 190 40, 180 20"/>
+                <path class="steam steam-3" d="M225 90 C216 72, 234 56, 224 38"/>
+              </g>
+
+              <ellipse cx="180" cy="232" rx="142" ry="34" fill="url(#plateGrad)" filter="url(#softShadow)"/>
+              <ellipse cx="180" cy="230" rx="108" ry="22" fill="none" stroke="#DFCBB0" stroke-width="1.5"/>
+
+              <ellipse class="sauce-pool" cx="180" cy="230" rx="92" ry="19" fill="url(#toffeeGrad)"/>
+              <ellipse class="sauce-pool-highlight" cx="152" cy="225" rx="34" ry="5" fill="#F2A44D" opacity="0.45"/>
+
+              <path d="M98 222 C96 146, 118 106, 180 106 C242 106, 264 146, 262 222 C262 232, 226 238, 180 238 C134 238, 98 232, 98 222 Z" fill="url(#spongeGrad)"/>
+
+              <g fill="#261106" opacity="0.55">
+                <ellipse cx="132" cy="198" rx="4" ry="2.5" transform="rotate(-15 132 198)"/>
+                <ellipse cx="166" cy="212" rx="5" ry="2.8" transform="rotate(10 166 212)"/>
+                <ellipse cx="218" cy="204" rx="4.5" ry="2.4" transform="rotate(-8 218 204)"/>
+                <ellipse cx="238" cy="184" rx="3.5" ry="2" transform="rotate(20 238 184)"/>
+                <ellipse cx="122" cy="176" rx="3.8" ry="2.2" transform="rotate(-22 122 176)"/>
+                <ellipse cx="195" cy="192" rx="4" ry="2.3" transform="rotate(14 195 192)"/>
+              </g>
+
+              <path class="sauce-glaze" d="M112 146 C118 112, 148 103, 180 103 C212 103, 242 112, 248 146 C250 158, 242 178, 233 176 C225 174, 225 154, 217 156 C208 158, 212 194, 200 195 C189 196, 192 162, 180 163 C168 164, 172 186, 161 186 C150 186, 152 158, 142 158 C132 158, 134 176, 125 174 C116 172, 110 158, 112 146 Z" fill="url(#toffeeGrad)"/>
+
+              <g class="extra-drips">
+                <path class="drip drip-1" d="M142 156 C146 176, 144 218, 137 224 C130 228, 127 216, 130 198 C132 182, 134 162, 136 155 Z" fill="url(#toffeeGrad)"/>
+                <path class="drip drip-2" d="M214 158 C219 180, 221 215, 214 225 C207 230, 203 216, 204 194 C205 176, 207 162, 209 156 Z" fill="url(#toffeeGrad)"/>
+                <path class="drip drip-3" d="M179 162 C185 186, 186 226, 178 232 C170 236, 167 222, 170 200 C172 182, 173 166, 175 160 Z" fill="url(#toffeeGrad)"/>
+                <path class="drip drip-4" d="M244 152 C252 175, 256 205, 250 222 C244 228, 238 214, 239 194 C240 176, 239 160, 240 152 Z" fill="url(#toffeeGrad)"/>
+              </g>
+
+              <path d="M134 128 C146 116, 172 112, 198 115" stroke="#F7BA70" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.55"/>
+              <path d="M198 170 C200 178, 199 184, 197 188" stroke="#F7BA70" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.5"/>
+
+              <g class="clotted-cream">
+                <path class="cream-melt" d="M148 115 C154 124, 165 129, 178 128 C194 127, 206 122, 212 114 C204 128, 195 138, 188 135 C182 132, 176 142, 169 138 C163 135, 155 126, 148 115 Z" fill="#FFF7DE" opacity="0.88"/>
+                <path d="M146 113 C144 96, 160 84, 178 82 C181 74, 193 74, 190 84 C205 87, 216 98, 213 113 C210 123, 196 126, 179 126 C162 126, 148 122, 146 113 Z" fill="url(#creamGrad)"/>
+                <path d="M156 105 C163 94, 178 90, 195 94" stroke="#E5BE70" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.8"/>
+                <path d="M164 114 C174 112, 188 111, 200 113" stroke="#E5BE70" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.55"/>
+              </g>
+            </svg>
+
+            <div class="pudding-controls">
+              <button type="button" class="mini-btn" id="pour-sauce-btn">
+                Pour More Sauce <span class="mini-count" id="sauce-count-label">1×</span>
+              </button>
+              <button type="button" class="mini-btn" id="more-cream-btn">
+                Extra Clotted Cream
+              </button>
+            </div>
+            <p class="pudding-caption" id="pudding-caption">
+              Status: Respectably sauced &amp; topped with cold Cornish clotted cream.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIRECTORY CARDS -->
+    <section class="section section-directory">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Explore the Archive</p>
+          <h2>Three Essential Chapters</h2>
+        </div>
+
+        <div class="feature-grid">
+          <a href="recipe.html" class="feature-card">
+            <span class="feature-num">01 / Bake</span>
+            <h3>The Definitive Recipe</h3>
+            <p>
+              Francis Coulson’s Sharrow Bay blueprint—plus Dark &amp; Treacly and Hopkinson Grill variations,
+              live scaling, sauce-generosity calibration, and built-in bake timers.
+            </p>
+            <span class="feature-link">Open recipe →</span>
+          </a>
+
+          <a href="history.html" class="feature-card">
+            <span class="feature-num">02 / Lore</span>
+            <h3>The History</h3>
+            <p>
+              Younger than rock ’n’ roll. Trace the real timeline from wartime Canadian airmen in Lancashire
+              to Ullswater’s finest hotel and a tiny village shop in Cartmel.
+            </p>
+            <span class="feature-link">Read timeline →</span>
+          </a>
+
+          <a href="conspiracies.html" class="feature-card feature-card-dark">
+            <span class="feature-num">03 / Dossier</span>
+            <h3>The Conspiracies</h3>
+            <p>
+              Secretly Canadian? A 1907 Yorkshire time-travel claim? The Lake District Cartel and Big Ice Cream?
+              Declassify the evidence board.
+            </p>
+            <span class="feature-link">Open dossier →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- THE ACCOMPANIMENT TRIBUNAL -->
+    <section class="section section-verdict" id="verdict">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">The Accompaniment Tribunal</p>
+          <h2>What Goes On Top?</h2>
+          <p class="section-intro">
+            Cast your official vote. This site holds a completely unbiased, scientifically rigorous position.
+          </p>
+        </div>
+
+        <div class="poll-grid" role="group" aria-label="Choose your sticky toffee pudding accompaniment">
+          <button type="button" class="poll-card" data-choice="clotted">
+            <span class="poll-title">Clotted Cream</span>
+            <span class="poll-desc">Cold, thick, unsweetened, golden crust</span>
+            <span class="poll-bar"><span class="poll-fill" style="width: 0%"></span></span>
+            <span class="poll-pct">—</span>
+          </button>
+
+          <button type="button" class="poll-card" data-choice="double">
+            <span class="poll-title">Cold Double Cream</span>
+            <span class="poll-desc">Unwhipped pouring cream (Hopkinson’s pick)</span>
+            <span class="poll-bar"><span class="poll-fill" style="width: 0%"></span></span>
+            <span class="poll-pct">—</span>
+          </button>
+
+          <button type="button" class="poll-card" data-choice="icecream">
+            <span class="poll-title">Vanilla Ice Cream</span>
+            <span class="poll-desc">The classic pub default</span>
+            <span class="poll-bar"><span class="poll-fill" style="width: 0%"></span></span>
+            <span class="poll-pct">—</span>
+          </button>
+
+          <button type="button" class="poll-card" data-choice="custard">
+            <span class="poll-title">Hot Custard</span>
+            <span class="poll-desc">Double-hot, double-sweet maximalism</span>
+            <span class="poll-bar"><span class="poll-fill" style="width: 0%"></span></span>
+            <span class="poll-pct">—</span>
+          </button>
+        </div>
+
+        <div class="verdict-response" id="verdict-response" aria-live="polite">
+          Pick a topping above to receive your official editorial ruling.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand">stickytoffeepudd<span>.ing</span></p>
+        <p class="footer-note">No custard lobbies were harmed in the making of this archive.</p>
+      </div>
+      <div class="footer-links">
+        <a href="recipe.html">Recipe</a>
+        <a href="history.html">History</a>
+        <a href="conspiracies.html">Conspiracies</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
