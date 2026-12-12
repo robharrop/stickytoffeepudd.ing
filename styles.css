@@ -1228,31 +1228,8 @@ input[type="range"] {
 /* ==========================================================================
    Conspiracies Page (Declassified Dossier)
    ========================================================================== */
-.dossier-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1.25rem;
-  margin-bottom: 2.25rem;
-}
-
-.dossier-header .section-head {
-  margin-bottom: 0;
-}
-
 .kicker-red {
   color: #f3796e;
-}
-
-.redacted-demo {
-  background: #090402;
-  color: var(--cream-white);
-  padding: 0.1rem 0.45rem;
-  border-radius: 4px;
-  font-family: var(--font-mono);
-  font-size: 0.85em;
-  border: 1px solid var(--border-strong);
 }
 
 .dossier-grid {
@@ -1366,29 +1343,6 @@ input[type="range"] {
   font-size: 0.81rem !important;
   line-height: 1.65;
   color: var(--cream) !important;
-}
-
-.redacted {
-  display: inline;
-  border: 0;
-  padding: 0.08rem 0.38rem;
-  border-radius: 4px;
-  background: #090402;
-  color: transparent;
-  cursor: pointer;
-  user-select: none;
-  transition: background 220ms ease, color 220ms ease;
-}
-
-.redacted:hover,
-.redacted:focus-visible {
-  outline: 1px solid #f3796e;
-}
-
-.redacted.is-revealed {
-  background: rgba(243, 121, 110, 0.22);
-  color: var(--cream-white);
-  user-select: text;
 }
 
 /* ==========================================================================

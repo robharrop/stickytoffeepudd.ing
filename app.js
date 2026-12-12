@@ -636,43 +636,7 @@
   }
 
   // =========================================================================
-  // Module 3: Conspiracy Redactions (conspiracies.html)
-  // =========================================================================
-  function initConspiracies() {
-    const redactedBtns = document.querySelectorAll(".redacted");
-    if (!redactedBtns.length) return;
-
-    const toggleAllBtn = $("#toggle-redactions-btn");
-
-    function syncToggleLabel() {
-      if (!toggleAllBtn) return;
-      const allOpen = [...redactedBtns].every((b) => b.classList.contains("is-revealed"));
-      toggleAllBtn.textContent = allOpen ? "Re-Classify All Files" : "Declassify All Files";
-    }
-
-    redactedBtns.forEach((btn) => {
-      btn.setAttribute("aria-expanded", "false");
-      btn.addEventListener("click", () => {
-        const revealed = btn.classList.toggle("is-revealed");
-        btn.setAttribute("aria-expanded", String(revealed));
-        syncToggleLabel();
-      });
-    });
-
-    if (toggleAllBtn) {
-      toggleAllBtn.addEventListener("click", () => {
-        const allOpen = [...redactedBtns].every((b) => b.classList.contains("is-revealed"));
-        redactedBtns.forEach((btn) => {
-          btn.classList.toggle("is-revealed", !allOpen);
-          btn.setAttribute("aria-expanded", String(!allOpen));
-        });
-        syncToggleLabel();
-      });
-    }
-  }
-
-  // =========================================================================
-  // Module 4: Accompaniment Tribunal Poll (index.html)
+  // Module 3: Accompaniment Tribunal Poll (index.html)
   // =========================================================================
   function initPoll() {
     const pollCards = document.querySelectorAll(".poll-card");
@@ -711,6 +675,5 @@
 
   initHeroPudding();
   initRecipe();
-  initConspiracies();
   initPoll();
 })();
