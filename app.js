@@ -518,9 +518,15 @@
 
     document.querySelectorAll("[data-unit]").forEach((btn) => {
       btn.addEventListener("click", () => {
+        if (state.unit === btn.dataset.unit) return;
         state.unit = btn.dataset.unit;
         saveState();
         renderRecipe();
+        showToast(
+          state.unit === "imperial"
+            ? "Switched to Freedom units (cups, oz & vibes)"
+            : "Back to Sensible units"
+        );
       });
     });
 
